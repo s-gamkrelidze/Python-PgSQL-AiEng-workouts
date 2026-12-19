@@ -1,4 +1,9 @@
 
+from annotationlib import ForwardRef
+from email.mime import base
+from genericpath import exists
+from random import sample
+
 from httpx2 import head
 
 from practicing.client.ai_review import request_review, review_after_run
@@ -187,20 +192,20 @@ print(file_path.read_text())
 # High CPU records: 2
 
 
-import pandas as pd
-from pathlib import Path
-import numpy as np
+# import pandas as pd
+# from pathlib import Path
+# import numpy as np
 
-folder= Path(r"C:\Users\Shalva\Desktop\machine_learnings\ai_engenering\practicing\data")
+# folder= Path(r"C:\Users\Shalva\Desktop\machine_learnings\ai_engenering\practicing\data")
 
 
-destination = Path(folder / "cevece.csv")
+# destination = Path(folder / "cevece.csv")
 
-data = pd.read_csv(destination, header=0)
+# data = pd.read_csv(destination, header=0)
 
-print(data.columns)
+# print(data.columns)
 
-print(f"Average cpu {np.max(data["cpu"])}")
+# print(f"Average cpu {np.max(data["cpu"])}")
 
 
 
@@ -233,10 +238,53 @@ print(f"Average cpu {np.max(data["cpu"])}")
 # - Handle missing directories.
 # - Avoid deleting the active log.
 # - Use functions to separate responsibilities.
-# Recommended order
-# Task	Main skill	Difficulty
-# 1	Read / write / append	Easy
-# 2	Reading and filtering	Easy
-# 3	File and directory operations	Medium
-# 4	CSV processing	Medium
-# 5	Automation and log rotation	Hard
+
+
+from pathlib import Path
+import time
+import os
+import shutil
+import datetime
+
+folder_path = Path(__file__).resolve().parents[3] / "logs"
+folder_path_zip= Path(__file__).resolve().parents[3] / "zip_folder"
+folder_path.mkdir(exist_ok=True, parents=True)
+folder_path_zip.mkdir(exist_ok=True, parents=True)
+
+
+src_path = Path(__file__).resolve().parents[3] / "data" / "sample1.json"
+
+
+print(src_path.stat().st_size)
+
+while True:
+    loc_time = datetime.datetime.now().strftime(format="%d-%m-%y - %H-%M-%S")
+
+    list_of_files = sorted(list(folder_path.iterdir()), 
+                           key=lambda file: file.stat().st_mtime, 
+                           reverse=True)
+
+    if src_path.stat().st_size >= 500 or src_path.stat().st_birthtime:
+        file_to_archive = list_of_files[-1]
+        file_to_archive_name = file_to_archive.name.strip("*_")
+        shutil.make_archive(base_name=f"file_{file_to_archive_name}.zip", format="zip", root_dir=folder_path_zip, base_dir=folder_path)
+        print("backup_creataed")
+
+        os.remove(file_to_archive)
+        print("Old files were removed")
+    
+    shutil.copy(src=src_path, dst=Path(folder_path/ f'application_{loc_time}.log'))
+    print("file copied")
+
+
+    time.sleep(5)
+
+with open(applicaiton_file, 'a', encoding="utf-8-sig") as f:
+    f.write()
+
+
+# folder_path = Path(__file__).resolve().parents[3] / "data"
+# list_of_files = list(folder_path.iterdir())
+# print(list_of_files)
+
+# print(list_of_files[-1].name)
