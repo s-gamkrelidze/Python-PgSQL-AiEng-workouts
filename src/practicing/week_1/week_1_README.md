@@ -20,7 +20,7 @@ api_data_collector/
 │       ├── processor.py
 │       ├── storage.py
 │       └── config.py
-│
+|
 ├── data/
 │
 ├── logs/

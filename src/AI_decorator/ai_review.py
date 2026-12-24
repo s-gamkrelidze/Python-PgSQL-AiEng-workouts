@@ -8,7 +8,7 @@ from collections.abc import Callable
 from functools import wraps
 from typing import ParamSpec, TypeVar, overload
 
-from practicing.client.ai_client import MODEL, create_ai_client
+from client.ai_client import MODEL, create_ai_client
 
 
 P = ParamSpec("P")
