@@ -1,6 +1,9 @@
-from practicing.week_2.database import test_connection, sql_save, database_check
+import pandas as pd
+from practicing.week_2.database import test_connection, sql_save, database_check, get_forcast_by_date,get_connection
 from practicing.week_2.wheather import get_weather, validation, forecast_weather_parse
 from practicing.week_2.cleint import get_logger
+import psycopg
+from psycopg import sql
 
 
 logger = get_logger(__name__)
@@ -24,9 +27,10 @@ def main():
 
 
 
-
-
-
 if __name__=="__main__":
     main()
     database_check()
+    data = get_forcast_by_date("weather_hourly_forecast", date="2026-12-27")
+
+    data = pd.DataFrame(data)
+    print(data)

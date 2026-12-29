@@ -1,43 +1,39 @@
-from transformers import AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
 
 tokenizer = AutoTokenizer.from_pretrained("gpt2")
 
 
-# sentence="unsure"
-# input_ids = tokenizer(sentence, return_tensors='pt')["input_ids"]
-# print(input_ids)
-# print(tokenizer.decode(input_ids[0]))
 
+MODEL_NAME = "gpt2"
 
-# sentence = "Homosapiens"
+# Select device
+device = torch.device("xpu")
+                    #   if torch.xpu.is_available() else "cpu")
+print(f"Using device: {device}")
 
-# input_ids = tokenizer(sentence, return_tensors='pt')['input_ids']
+# Load tokenizer and model
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
+model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
+model = model.to(device)
+model.eval()
 
+# Input
+sentence = "I like machine learning because"
 
-# print("Tensor ids: ", input_ids[0])
+inputs = tokenizer(sentence, return_tensors="pt")
+inputs = {key: value.to(device) for key, value in inputs.items()}
 
+# Inference
+with torch.inference_mode():
+    output = model.generate(
+        **inputs,
+        max_new_tokens=30,
+        do_sample=True,
+        temperature=0.7
+    )
 
-# print("Decoder: ", tokenizer.decode(input_ids[0]))
+print(tokenizer.decode(output[0], skip_special_tokens=True))
 
-
-# for token_id in input_ids[0]:
-#     print(tokenizer.decode(token_id))
-
-
-
-sentence="HaHahaaa"
-
-input_ids = tokenizer(sentence, return_tensor='pt')["input_ids"]
-
-print("Encoded tokens: ",input_ids)
-
-
-decoded = tokenizer.decode(input_ids)
-
-print("Decoded tokens: ", decoded)
-
-
-for token in input_ids:
-    print('Tokens:', tokenizer.decode(token), token)
 

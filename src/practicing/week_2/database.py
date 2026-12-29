@@ -1,7 +1,6 @@
 import os
 import psycopg
 from dotenv import load_dotenv
-from sympy import false
 from practicing.week_2.cleint import get_logger
 from psycopg import sql
 
@@ -32,6 +31,8 @@ def test_connection():
             print(cur.fetchone())
     logger.info("Database connection check completed")
 
+
+
 def create_table():
     logger.info("Ensuring weather forecast table exists")
     with get_connection() as conn:
@@ -48,6 +49,7 @@ def create_table():
                                 )
             """
             )
+
     logger.info("Weather forecast table is ready")
 
 def sql_save(forecast_data):
@@ -75,7 +77,7 @@ def sql_save(forecast_data):
     logger.info("Saved forecast entries")
 
 
-def database_check(database_name: str ="weather_hourly_forecast" ,count_dt:bool = True, check_duplicates : bool = false):
+def database_check(database_name: str ="weather_hourly_forecast" ,count_dt:bool = True, check_duplicates : bool = False):
     with get_connection() as conn:
             with conn.cursor() as cur:
                 if count_dt:
@@ -108,3 +110,18 @@ def database_check(database_name: str ="weather_hourly_forecast" ,count_dt:bool 
                     except psycopg.Error:
                         logger.exception(f"Failed check_duplicates while saving forecast entries")
                         raise
+
+
+def get_forcast_by_date(database_name : str, date : str, max_temp:bool=False, average_temp : bool = False ):
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                sql.SQL("""
+            select * from {}
+            where date :: date  = {}
+            order by date
+
+            """).format(sql.Identifier(database_name), date))
+            retrived_data = cur.fetchall()
+    return retrived_data
+

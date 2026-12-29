@@ -113,7 +113,7 @@ Objective: Learn how APIs deliver large datasets in smaller batches.
 Not every API returns all records in one request.
 
 Practice two common pagination styles:
-- Page-based: ?page=1&limit=10
+- Page-based: ?page=1&limit=10  
 - Offset-based: ?offset=0&limit=10
 JSONPlaceholder also supports _start and _limit:
 /posts?_start=0&_limit=10
@@ -148,7 +148,7 @@ B. Checkpoint
 Example:
 {
     "last_processed_id": 100,
-    "processed_ids": [1, 2, 3, 4, 5]
+    "processed_ids": [1, 2, 3, 4, 5]    
 }
 
 

@@ -1,0 +1,2 @@
+2026-12-29 14:31:24,650 | WARNING | root | {'error': [{'type': 'greater_than_equal', 'loc': ('max_temp',), 'msg': 'Input should be greater than or equal to -20', 'input': -100.2, 'ctx': {'ge': -20.0}}], 'line_number': 0}
+2026-12-29 14:31:24,653 | WARNING | root | {'error': [{'type': 'greater_than_equal', 'loc': ('rain_probability',), 'msg': 'Input should be greater than or equal to 0', 'input': -1, 'ctx': {'ge': 0.0}}], 'line_number': 10}

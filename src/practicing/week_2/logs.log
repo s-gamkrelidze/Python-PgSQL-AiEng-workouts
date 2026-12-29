@@ -1,0 +1,24 @@
+2026-12-26 12:44:13,458 | INFO | __main__ | Starting weather forecast pipeline
+2026-12-26 12:44:13,831 | INFO | practicing.week_2.wheather | Weather forecast request completed with status 200
+2026-12-26 12:44:13,831 | INFO | __main__ | Parsing weather forecast response
+2026-12-26 12:44:13,832 | INFO | practicing.week_2.wheather | Forecast response parsed successfully: 240 entries
+2026-12-26 12:44:13,832 | INFO | __main__ | Validating forecast data
+2026-12-26 12:44:13,834 | INFO | practicing.week_2.wheather | Starting validation for 240 forecast entries
+2026-12-26 12:44:13,836 | INFO | practicing.week_2.wheather | Forecast validation passed
+2026-12-26 12:44:13,837 | INFO | __main__ | Saving forecast data
+2026-12-26 12:44:13,838 | INFO | practicing.week_2.database | Ensuring weather forecast table exists
+2026-12-26 12:44:13,942 | INFO | practicing.week_2.database | Weather forecast table is ready
+2026-12-26 12:44:14,061 | INFO | practicing.week_2.database | Saved forecast entries
+2026-12-26 12:44:14,062 | INFO | __main__ | Weather forecast pipeline completed
+2026-12-26 12:44:21,353 | INFO | __main__ | Starting weather forecast pipeline
+2026-12-26 12:44:21,750 | INFO | practicing.week_2.wheather | Weather forecast request completed with status 200
+2026-12-26 12:44:21,752 | INFO | __main__ | Parsing weather forecast response
+2026-12-26 12:44:21,753 | INFO | practicing.week_2.wheather | Forecast response parsed successfully: 240 entries
+2026-12-26 12:44:21,754 | INFO | __main__ | Validating forecast data
+2026-12-26 12:44:21,757 | INFO | practicing.week_2.wheather | Starting validation for 240 forecast entries
+2026-12-26 12:44:21,758 | INFO | practicing.week_2.wheather | Forecast validation passed
+2026-12-26 12:44:21,760 | INFO | __main__ | Saving forecast data
+2026-12-26 12:44:21,761 | INFO | practicing.week_2.database | Ensuring weather forecast table exists
+2026-12-26 12:44:21,842 | INFO | practicing.week_2.database | Weather forecast table is ready
+2026-12-26 12:44:21,950 | INFO | practicing.week_2.database | Saved forecast entries
+2026-12-26 12:44:21,951 | INFO | __main__ | Weather forecast pipeline completed
