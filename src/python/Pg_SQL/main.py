@@ -1,7 +1,7 @@
 import pandas as pd
-from practicing.week_2.database import test_connection, sql_save, database_check, get_forcast_by_date,get_connection
-from practicing.week_2.wheather import get_weather, validation, forecast_weather_parse
-from practicing.week_2.cleint import get_logger
+from week_2.database import test_connection, sql_save, database_check, get_forcast_by_date,get_connection
+from week_2.wheather import get_weather, validation, forecast_weather_parse
+from week_2.cleint import get_logger
 import psycopg
 from psycopg import sql
 

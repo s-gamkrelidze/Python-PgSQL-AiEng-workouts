@@ -1,6 +1,6 @@
 
 import json
-from practicing.week_2.cleint import get_logger
+from week_2.cleint import get_logger
 import requests
 
 

@@ -1,7 +1,7 @@
 import os
 import psycopg
 from dotenv import load_dotenv
-from practicing.week_2.cleint import get_logger
+from week_2.cleint import get_logger
 from psycopg import sql
 
 

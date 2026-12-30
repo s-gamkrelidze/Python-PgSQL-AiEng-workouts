@@ -1,7 +1,7 @@
 from pathlib import Path
 import requests
 import time
-from practicing.week_2.cleint import validator, response_request, get_logger
+from week_2.cleint import validator, response_request, get_logger
 
 
 logger = get_logger(Path(__file__).name)
